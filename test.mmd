@@ -1,0 +1,13 @@
+flowchart TD
+    A[Start] --> B{Login bormi?}
+    B -->|Ha| C[Dashboardga o'tish]
+    B -->|Yo‘q| D[Login qilish]
+    D --> C
+    C --> E{Action tanlash}
+    E -->|Create| F[Yangi ma'lumot yaratish]
+    E -->|View| G[Ma'lumotni ko‘rish]
+    E -->|Delete| H[O‘chirish]
+    F --> I[Saqlash]
+    G --> I
+    H --> I
+    I --> J[End]

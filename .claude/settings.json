@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/kumo/Documents/Obsidian Vault/ICO soft AI office/**)",
+      "Read(//home/kumo/.claude/**)",
+      "Read(//home/kumo/**)",
+      "Bash(claude skills *)",
+      "Edit(~/.claude/skills/google-ads-mcp/**)",
+      "Bash(curl -s http://localhost:3100/api/companies)",
+      "Bash(curl -s \"http://localhost:3100/api/companies/bb53239f-224d-4c8b-90ff-0ce5a9da80b3/agents/b933c3ab-08da-44e3-8a5b-976fd43039d3\")",
+      "Bash(curl -s \"http://localhost:3100/api/companies/bb53239f-224d-4c8b-90ff-0ce5a9da80b3/goals\")",
+      "Bash(curl -s \"http://localhost:3100/api/agents/b933c3ab-08da-44e3-8a5b-976fd43039d3\")"
+    ],
+    "additionalDirectories": [
+      "/home/kumo/Documents/Obsidian Vault/ICO soft AI office",
+      "/home/kumo/.claude/skills"
+    ]
+  }
+}

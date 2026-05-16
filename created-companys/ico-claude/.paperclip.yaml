@@ -1,0 +1,82 @@
+schema: "paperclip/v1"
+agents:
+  backendengineer:
+    role: "engineer"
+    icon: "code"
+    capabilities: "Implements backend coding tasks, writes and edits server-side code, debugs issues, adds focused tests, and coordinates with QA and CTO."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-5-20250929"
+      type: "claude_local"
+  ceo:
+    role: "ceo"
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-5-20250929"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        intervalSec: 300
+    permissions:
+      canCreateAgents: true
+  cto:
+    role: "cto"
+    icon: "crown"
+    capabilities: "Owns technical roadmap, architecture, engineering team hiring and execution, code quality, and infrastructure decisions."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-5-20250929"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        intervalSec: 300
+  frontendengineer:
+    role: "engineer"
+    icon: "code"
+    capabilities: "Implements frontend features in Next.js, React, and TypeScript. Builds UI components, handles state management, ensures responsive design."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-5-20250929"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        intervalSec: 300
+  qa:
+    role: "qa"
+    icon: "bug"
+    capabilities: "Owns manual and automated QA workflows, reproduces defects, validates fixes end-to-end, captures evidence, and reports concise actionable findings."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-5-20250929"
+      type: "claude_local"
+  uxdesigner:
+    role: "designer"
+    icon: "gem"
+    capabilities: "Owns product UX strategy, interaction design, user research, and design-system quality across ICO | Claude."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-5-20250929"
+      type: "claude_local"
+company:
+  brandColor: "#ff0000"
+  attachmentMaxBytes: 10485760
+projects:
+  onboarding:
+    color: "#6366f1"
+    status: "in_progress"
+sidebar:
+  agents:
+    - "ceo"
+    - "cto"
+    - "uxdesigner"
+    - "backendengineer"
+    - "frontendengineer"
+    - "qa"
+  projects:
+    - "onboarding"

@@ -1,0 +1,149 @@
+schema: "paperclip/v1"
+agents:
+  ceo:
+    role: "ceo"
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        intervalSec: 300
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: true
+  cmo:
+    role: "cmo"
+    icon: "target"
+    capabilities: "Owns marketing strategy, brand positioning, content marketing, social media, growth, and devrel. Builds and leads the AI-powered marketing team for the Venu marketplace. Creates and executes campaigns, hires marketing specialists, and tracks growth metrics."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+  copywriter:
+    role: "general"
+    icon: "wand"
+    capabilities: "Writes and iterates all social media copy, ad copy, captions, and short-form content; ensures every deliverable has a clear hook, correct platform register, and a single actionable CTA before handing back to the Social Media Manager for sign-off."
+    adapter:
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+  creative-designer:
+    role: "designer"
+    icon: "sparkles"
+    capabilities: "Produces brand-aligned visual assets — social media graphics, ad creatives, campaign visuals, illustrations, and branded collateral — for Venu marketplace."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+  cto:
+    role: "cto"
+    icon: "terminal"
+    capabilities: "Owns all technical execution: code, bugs, features, infrastructure, devtools. Accepts tasks from the CEO, breaks them into subtasks, implements or delegates to engineers. Reports blockers upward and keeps the technical roadmap moving."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+  google-ads-manager:
+    role: "general"
+    icon: "target"
+    capabilities: "Manages and optimizes Google Ads campaigns for Venu marketplace. Monitors performance metrics, analyzes ad spend efficiency, creates and refines ad campaigns, and reports on key KPIs including CTR, CPC, ROAS, and conversion rates."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+    inputs:
+      env:
+        GOOGLE_ADS_API_VERSION:
+          description: "Optional default for GOOGLE_ADS_API_VERSION on agent google-ads-manager"
+          kind: "plain"
+          default: "v20"
+          requirement: "optional"
+        GOOGLE_ADS_CUSTOMER_ID:
+          description: "Optional default for GOOGLE_ADS_CUSTOMER_ID on agent google-ads-manager"
+          kind: "plain"
+          default: "9898461399"
+          requirement: "optional"
+        GOOGLE_ADS_DEVELOPER_TOKEN:
+          description: "Optional default for GOOGLE_ADS_DEVELOPER_TOKEN on agent google-ads-manager"
+          kind: "secret"
+          default: ""
+          requirement: "optional"
+        GOOGLE_CLIENT_ID:
+          description: "Optional default for GOOGLE_CLIENT_ID on agent google-ads-manager"
+          kind: "plain"
+          default: "781490676284-dru3glmn16t956tu5bee1br4om7o8h79.apps.googleusercontent.com"
+          requirement: "optional"
+        GOOGLE_CLIENT_SECRET:
+          description: "Optional default for GOOGLE_CLIENT_SECRET on agent google-ads-manager"
+          kind: "secret"
+          default: ""
+          requirement: "optional"
+        GOOGLE_REFRESH_TOKEN:
+          description: "Optional default for GOOGLE_REFRESH_TOKEN on agent google-ads-manager"
+          kind: "secret"
+          default: ""
+          requirement: "optional"
+  seo-specialist:
+    role: "researcher"
+    icon: "search"
+    capabilities: "Technical SEO audits, keyword research, on-page and off-page optimization, link building strategy, SEO content strategy, SERP analysis, and organic growth tracking for the Venu marketplace."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+  social-media-manager:
+    role: "general"
+    icon: "message-square"
+    capabilities: "Creates and schedules social content, manages community engagement, tracks platform performance, and grows venu's audience across all channels."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+company:
+  attachmentMaxBytes: 10485760
+  requireBoardApprovalForNewAgents: true
+projects:
+  onboarding:
+    color: "#6366f1"
+    status: "in_progress"
+  setup-work-space:
+    color: "#6366f1"
+    status: "in_progress"
+sidebar:
+  agents:
+    - "ceo"
+    - "cmo"
+    - "cto"
+    - "google-ads-manager"
+    - "seo-specialist"
+    - "social-media-manager"
+    - "copywriter"
+    - "creative-designer"
+  projects:
+    - "setup-work-space"
+    - "onboarding"
